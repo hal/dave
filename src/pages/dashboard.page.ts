@@ -1,5 +1,12 @@
 import type { Locator, Page } from "@playwright/test";
-import { LOG_SHOW_BTN, MAIN, PAGE_DASHBOARD_HEADER } from "../selectors/ids.js";
+import {
+  DASHBOARD_DOCUMENTATION_CARD,
+  DASHBOARD_LOG_CARD,
+  DASHBOARD_OVERVIEW_CARD,
+  LOG_SHOW_BTN,
+  MAIN,
+  PAGE_DASHBOARD_HEADER,
+} from "../selectors/ids.js";
 import { BasePage } from "./base.page.js";
 import { ouiaSelector } from "../utils/ouia.js";
 
@@ -18,13 +25,15 @@ export class DashboardPage extends BasePage {
     super(page);
     const main = page.locator(ouiaSelector(MAIN));
     this.heading = page.locator(ouiaSelector(PAGE_DASHBOARD_HEADER)).getByRole("heading", { level: 1 });
-    this.overviewSection = main.getByRole("heading", { name: "Overview", level: 2 });
+    const documentationCard = page.locator(ouiaSelector(DASHBOARD_DOCUMENTATION_CARD));
+    this.overviewSection = page.locator(ouiaSelector(DASHBOARD_OVERVIEW_CARD));
+    // RuntimeCard (Host, JVM, Memory & Threads) has no OUIA IDs yet — headings are the fallback.
     this.hostSection = main.getByRole("heading", { name: "Host", level: 2 });
     this.jvmSection = main.getByRole("heading", { name: "JVM", level: 2 });
     this.memorySection = main.getByRole("heading", { name: "Memory & Threads", level: 2 });
-    this.logSection = main.getByRole("heading", { name: "server.log", level: 2 });
+    this.logSection = page.locator(ouiaSelector(DASHBOARD_LOG_CARD));
     this.showLogButton = page.locator(ouiaSelector(LOG_SHOW_BTN));
-    this.generalResources = main.getByRole("heading", { name: "General Resources", level: 2 });
-    this.getHelp = main.getByRole("heading", { name: "Get Help", level: 2 });
+    this.generalResources = documentationCard.getByRole("heading", { name: "General Resources", level: 2 });
+    this.getHelp = documentationCard.getByRole("heading", { name: "Get Help", level: 2 });
   }
 }

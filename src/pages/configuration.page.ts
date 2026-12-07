@@ -1,5 +1,5 @@
 import type { Locator, Page } from "@playwright/test";
-import { MAIN, NAV_CONFIGURATION } from "../selectors/ids.js";
+import { MAIN, NAV_CONFIGURATION, PAGE_CONFIGURATION } from "../selectors/ids.js";
 import { BasePage } from "./base.page.js";
 import { ouiaSelector } from "../utils/ouia.js";
 
@@ -11,20 +11,20 @@ export { CONFIGURATION_ITEMS };
 
 export class ConfigurationPage extends BasePage {
   readonly heading: Locator;
-  readonly tree: Locator;
+  readonly finder: Locator;
 
   constructor(page: Page) {
     super(page);
     this.heading = page.locator(ouiaSelector(MAIN)).getByRole("heading", { name: "Configuration", level: 1 });
-    this.tree = page.getByRole("tree");
+    this.finder = page.locator(ouiaSelector(PAGE_CONFIGURATION));
   }
 
   async navigate(): Promise<void> {
     await this.page.locator(ouiaSelector(NAV_CONFIGURATION)).click();
-    await this.tree.waitFor({ state: "visible" });
+    await this.finder.waitFor({ state: "visible" });
   }
 
   treeItem(name: string): Locator {
-    return this.page.getByRole("treeitem", { name, exact: true });
+    return this.finder.getByRole("treeitem", { name, exact: true });
   }
 }

@@ -11,7 +11,7 @@ test.describe("Configuration", { tag: [Tag.CONFIGURATION.value] }, () => {
   });
 
   test("shows configuration tree", async ({ configurationPage }) => {
-    await expect(configurationPage.tree).toBeVisible();
+    await expect(configurationPage.finder).toBeVisible();
     for (const item of CONFIGURATION_ITEMS) {
       await expect(configurationPage.treeItem(item)).toBeVisible();
     }
