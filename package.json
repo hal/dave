@@ -38,16 +38,16 @@
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "allure": "^3.33.0",
-    "allure-js-commons": "^3.15.0",
-    "allure-playwright": "^3.15.0",
-    "eslint-plugin-playwright": "^2.11.0",
+    "allure-js-commons": "^3.16.0",
+    "allure-playwright": "^3.16.0",
+    "eslint-plugin-playwright": "^2.12.2",
     "markdownlint-cli2": "^0.24.2",
     "mermaid": "^11.17.2",
-    "testcontainers": "^12.1.0",
+    "testcontainers": "^12.2.2",
     "typescript": "^6.0.3",
+    "vite-plus": "catalog:",
     "vitepress": "^1.6.4",
-    "vitepress-plugin-mermaid": "^2.0.17",
-    "vite-plus": "catalog:"
+    "vitepress-plugin-mermaid": "^2.0.17"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.26.0"
 }
