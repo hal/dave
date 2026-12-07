@@ -1,8 +1,15 @@
 import type { Locator, Page } from "@playwright/test";
 import {
+  ADD_BTN,
+  ADD_MODAL,
+  CANCEL_BTN,
+  DELETE_BTN,
+  DELETE_MODAL,
+  EDIT_BTN,
   FIND_RESOURCE_CANCEL_BTN,
   FIND_RESOURCE_MODAL,
   MAIN,
+  MODEL_BROWSER_ATTRIBUTES_FILTER,
   MODEL_BROWSER_BACK_BTN,
   MODEL_BROWSER_COLLAPSE_BTN,
   MODEL_BROWSER_FIND_BTN,
@@ -14,6 +21,10 @@ import {
   NAV_MODEL_BROWSER,
   RESOURCE_BREADCRUMB,
   RESOURCE_HEADER,
+  RESOURCE_LIST_ADD_BTN,
+  RESOURCE_LIST_EMPTY,
+  SAVE_BTN,
+  ouia,
 } from "../selectors/ids.js";
 import { BasePage } from "./base.page.js";
 import { ouiaSelector } from "../utils/ouia.js";
@@ -68,60 +79,64 @@ export class ModelBrowserPage extends BasePage {
   // ------------------------------------------------------ child resources
 
   noChildResources(): Locator {
-    return this.main.getByRole("heading", { name: "No child resources", level: 4 });
+    return this.main.locator(ouiaSelector(RESOURCE_LIST_EMPTY));
   }
 
-  childResourceText(name: string): Locator {
-    return this.main.getByText(name, { exact: true });
+  childResource(name: string): Locator {
+    return this.main.locator(ouiaSelector(ouia("child-resource", name)));
   }
 
   addButton(): Locator {
-    return this.main.getByRole("button", { name: "Add", exact: true });
+    return this.main.locator(ouiaSelector(RESOURCE_LIST_ADD_BTN));
   }
 
   viewButton(name: string): Locator {
-    return this.main.locator(`li:has-text("${name}")`).getByRole("button", { name: "View", exact: true });
+    return this.main.locator(ouiaSelector(ouia("child-resource", name, "view", "btn")));
   }
 
   removeButton(name: string): Locator {
-    return this.main.locator(`li:has-text("${name}")`).getByRole("button", { name: "Remove", exact: true });
+    return this.main.locator(ouiaSelector(ouia("child-resource", name, "remove", "btn")));
   }
 
   async addChildResource(fields: Record<string, string>): Promise<void> {
     await this.addButton().click();
-    const modal = this.page.getByRole("dialog");
+    // Add modals can stack (capability references) — the topmost one is the active one.
+    const modal = this.page.locator(ouiaSelector(ADD_MODAL)).last();
     await modal.waitFor({ state: "visible" });
     for (const [label, value] of Object.entries(fields)) {
       await modal.getByRole("textbox", { name: label }).fill(value);
     }
-    await modal.getByRole("button", { name: "Add", exact: true }).click();
+    await modal.locator(ouiaSelector(ADD_BTN)).click();
     await modal.waitFor({ state: "hidden" });
   }
 
   async removeChildResource(name: string): Promise<void> {
     await this.removeButton(name).click();
-    const dialog = this.page.getByRole("dialog");
+    const dialog = this.page.locator(ouiaSelector(DELETE_MODAL));
     await dialog.waitFor({ state: "visible" });
-    await dialog.getByRole("button", { name: "Delete", exact: true }).click();
+    await dialog.locator(ouiaSelector(DELETE_BTN)).click();
     await dialog.waitFor({ state: "hidden" });
   }
 
   // ------------------------------------------------------ data tab editing
 
   editButton(): Locator {
-    return this.tabPanel("Data").locator('[id^="edit-"]');
+    return this.tabPanel("Data").locator(ouiaSelector(EDIT_BTN));
   }
 
   saveButton(): Locator {
-    return this.tabPanel("Data").getByRole("button", { name: "Save", exact: true });
+    return this.tabPanel("Data").locator(ouiaSelector(SAVE_BTN));
   }
 
   cancelEditButton(): Locator {
-    return this.tabPanel("Data").getByRole("button", { name: "Cancel", exact: true });
+    return this.tabPanel("Data").locator(ouiaSelector(CANCEL_BTN));
   }
 
+  /** Input of a Data tab form item, identified by the attribute name (e.g. "value"). */
   dataAttributeInput(attrName: string): Locator {
-    return this.tabPanel("Data").getByRole("textbox", { name: attrName });
+    return this.tabPanel("Data")
+      .locator(ouiaSelector(ouia("form-item", attrName)))
+      .getByRole("textbox");
   }
 
   dataAttributeValue(attrName: string): Locator {
@@ -187,8 +202,8 @@ export class ModelBrowserPage extends BasePage {
     return this.page.getByRole("tabpanel", { name });
   }
 
-  filterInput(): Locator {
-    return this.page.getByRole("textbox", { name: "Filter by name" });
+  attributesFilter(): Locator {
+    return this.page.locator(ouiaSelector(MODEL_BROWSER_ATTRIBUTES_FILTER)).getByRole("textbox");
   }
 
   globalOperationsSwitch(): Locator {

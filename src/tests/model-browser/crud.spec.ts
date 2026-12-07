@@ -12,7 +12,7 @@ test.describe.serial("Model Browser CRUD", { tag: [Tag.MODEL_BROWSER.value, Tag.
     await modelBrowserPage.addChildResource({ Name: "foo", Value: "bar" });
 
     await expect(modelBrowserPage.successAlert()).toBeVisible();
-    await expect(modelBrowserPage.childResourceText("foo")).toBeVisible();
+    await expect(modelBrowserPage.childResource("foo")).toBeVisible();
 
     const value = await readAttribute(wildfly.managementUrl, ["system-property", "foo"], "value");
     expect(value).toBe("bar");
@@ -37,7 +37,7 @@ test.describe.serial("Model Browser CRUD", { tag: [Tag.MODEL_BROWSER.value, Tag.
     await modelBrowserPage.editButton().click();
     await expect(modelBrowserPage.saveButton()).toBeVisible();
 
-    const input = modelBrowserPage.dataAttributeInput("Value");
+    const input = modelBrowserPage.dataAttributeInput("value");
     await input.clear();
     await input.fill("changed");
     await modelBrowserPage.saveButton().click();
@@ -51,7 +51,7 @@ test.describe.serial("Model Browser CRUD", { tag: [Tag.MODEL_BROWSER.value, Tag.
 
   test("deletes system property", async ({ modelBrowserPage, wildfly }) => {
     await modelBrowserPage.selectTreeItem("system-property");
-    await expect(modelBrowserPage.childResourceText("foo")).toBeVisible();
+    await expect(modelBrowserPage.childResource("foo")).toBeVisible();
 
     await modelBrowserPage.removeChildResource("foo");
 

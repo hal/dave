@@ -77,7 +77,7 @@ test.describe("Model Browser", { tag: [Tag.MODEL_BROWSER.value] }, () => {
 
     const attributesPanel = modelBrowserPage.tabPanel("Attributes");
     await expect(attributesPanel.getByText("19 attributes")).toBeVisible();
-    await expect(modelBrowserPage.filterInput()).toBeVisible();
+    await expect(modelBrowserPage.attributesFilter()).toBeVisible();
     await expect(attributesPanel.getByRole("columnheader", { name: "Name" })).toBeVisible();
     await expect(attributesPanel.getByRole("columnheader", { name: "Type" })).toBeVisible();
   });
