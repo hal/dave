@@ -18,8 +18,7 @@ test.describe("Tasks", { tag: [Tag.TASKS.value] }, () => {
 
   test("shows launch buttons", async ({ tasksPage }) => {
     for (const name of TASK_NAMES) {
-      const card = tasksPage.taskCard(name);
-      await expect(card.getByRole("button", { name: "Launch" })).toBeVisible();
+      await expect(tasksPage.launchButton(name)).toBeVisible();
     }
   });
 });

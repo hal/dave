@@ -1,11 +1,21 @@
 import type { Locator, Page } from "@playwright/test";
-import { MAIN, NAV_TASKS, PAGE_TASKS_HEADER } from "../selectors/ids.js";
+import { MAIN, NAV_TASKS, PAGE_TASKS_HEADER, ouia } from "../selectors/ids.js";
 import { BasePage } from "./base.page.js";
 import { ouiaSelector } from "../utils/ouia.js";
 
-const TASK_NAMES = ["Data source", "Logging", "Management SSL", "Reverse proxy", "SSL", "Statistics"] as const;
+/** Task display names mapped to their stable halOP task IDs (used to build OUIA IDs). */
+const TASKS = {
+  "Data source": "data-source",
+  Logging: "logging",
+  "Management SSL": "management-ssl",
+  "Reverse proxy": "reverse-proxy",
+  SSL: "ssl",
+  Statistics: "statistics",
+} as const;
 
-export type TaskName = (typeof TASK_NAMES)[number];
+export type TaskName = keyof typeof TASKS;
+
+const TASK_NAMES = Object.keys(TASKS) as readonly TaskName[];
 
 export { TASK_NAMES };
 
@@ -22,9 +32,11 @@ export class TasksPage extends BasePage {
     await this.page.locator(ouiaSelector(MAIN)).waitFor({ state: "visible" });
   }
 
-  taskCard(name: string): Locator {
-    return this.page
-      .locator('[data-ouia-component-type="PF6/Component/Card"]')
-      .filter({ has: this.page.getByRole("heading", { name, level: 2, exact: true }) });
+  taskCard(name: TaskName): Locator {
+    return this.page.locator(ouiaSelector(ouia("task", TASKS[name], "card")));
+  }
+
+  launchButton(name: TaskName): Locator {
+    return this.page.locator(ouiaSelector(ouia("task", TASKS[name], "launch", "btn")));
   }
 }
