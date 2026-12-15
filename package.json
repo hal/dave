@@ -37,7 +37,7 @@
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
-    "allure": "^3.33.0",
+    "allure": "^3.34.1",
     "allure-js-commons": "^3.16.0",
     "allure-playwright": "^3.16.0",
     "esbuild": "^0.28.2",
