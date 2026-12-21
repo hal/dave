@@ -44,7 +44,7 @@
     "eslint-plugin-playwright": "^2.12.3",
     "markdownlint-cli2": "^0.25.0",
     "mermaid": "^13.0.0",
-    "testcontainers": "^12.2.2",
+    "testcontainers": "^12.2.3",
     "typescript": "^7.1.2",
     "vite-plus": "catalog:",
     "vitepress": "^1.6.4",
