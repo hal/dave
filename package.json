@@ -41,7 +41,7 @@
     "allure-js-commons": "^3.16.0",
     "allure-playwright": "^3.16.0",
     "esbuild": "^0.28.2",
-    "eslint-plugin-playwright": "^2.12.2",
+    "eslint-plugin-playwright": "^2.12.3",
     "markdownlint-cli2": "^0.25.0",
     "mermaid": "^13.0.0",
     "testcontainers": "^12.2.2",
