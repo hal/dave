@@ -42,7 +42,7 @@
     "allure-playwright": "^3.16.0",
     "esbuild": "^0.28.2",
     "eslint-plugin-playwright": "^2.12.2",
-    "markdownlint-cli2": "^0.24.2",
+    "markdownlint-cli2": "^0.25.0",
     "mermaid": "^12.4.1",
     "testcontainers": "^12.2.2",
     "typescript": "^6.0.3",
